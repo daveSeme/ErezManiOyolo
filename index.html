@@ -456,15 +456,15 @@
     }
 
     .portrait-placeholder {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-content: center;
-      text-align: center;
-      color: #566555;
-      background: linear-gradient(145deg, #dce4d8, #c8d3c5);
-      padding: 25px;
-    }
+  position: absolute;
+  inset: 0;
+  display: none; /* Hide when image loads successfully */
+  place-content: center;
+  text-align: center;
+  color: #566555;
+  background: linear-gradient(145deg, #dce4d8, #c8d3c5);
+  padding: 25px;
+}
 
     .portrait-placeholder span {
       font: 90px var(--serif);
@@ -1328,38 +1328,30 @@
 
   <div class="container portrait-layout">
 
+    
     <div class="portrait-frame">
 
-    
-       
-      
-      
+  <img
+    src="assets/erez-portrait.jpeg"
+    alt="Portrait of Erez Mani Oyolo"
+    onload="this.style.display='block'; this.nextElementSibling.style.display='none';"
+    onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+  >
 
-      <img
-        src="assets/erez-portrait.jpeg"
-        alt="Portrait of Erez Mani Oyolo"
-        onerror="this.style.display='none';this.nextElementSibling.style.display='grid';"
-      >
+  <div class="portrait-placeholder">
+    <span>EM</span>
+    <small>PORTRAIT PHOTOGRAPH</small>
+    <p>
+      Erez's professional photograph as
+      <b>erez-portrait.jpeg</b>
+    </p>
+  </div>
 
-      <div class="portrait-placeholder">
+  <span class="portrait-caption">
+    Erez Mani Oyolo · Nairobi
+  </span>
 
-        <span>EM</span>
-
-        <small>PORTRAIT PHOTOGRAPH</small>
-
-        <p>
-          Erez's professional photograph as
-          <b>erez-portrait.jpeg</b> 
-        </p>
-
-      </div>
-
-      <span class="portrait-caption">
-        Erez Mani Oyolo · Nairobi
-      </span>
-
-    </div>
-
+</div>
     <div class="portrait-copy">
 
       <p class="eyebrow" style="color:#7c896f">
